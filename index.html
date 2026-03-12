@@ -1,0 +1,1152 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林艳锋 | 个人简历</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'black': '#0a0a0a',
+                        'dark': '#121212',
+                        'darker': '#1e1e1e',
+                        'light': '#f8f8f8',
+                        'gray-light': '#bbb',
+                        'gray-medium': '#999',
+                        'gray-dark': '#444',
+                        'accent': '#3b82f6',
+                        'accent-light': '#60a5fa',
+                        'accent-dark': '#2563eb'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s forwards',
+                        'slide-up': 'slideUp 0.8s forwards',
+                        'typing': 'typing 3.5s steps(40, end)',
+                        'blink-caret': 'blinkCaret 0.75s step-end infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        typing: {
+                            'from': { width: '0' },
+                            'to': { width: '100%' }
+                        },
+                        blinkCaret: {
+                            'from, to': { borderColor: 'transparent' },
+                            '50%': { borderColor: '#ffffff' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-gradient {
+                background: linear-gradient(90deg, #ffffff, #aaa);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .bg-grid {
+                background-image: 
+                    linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+                background-size: 30px 30px;
+            }
+            .glass-effect {
+                background: rgba(59, 130, 246, 0.03);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border: 1px solid rgba(59, 130, 246, 0.1);
+            }
+            .char-reveal span {
+                opacity: 0;
+                filter: blur(4px);
+                transition: all 0.3s;
+            }
+            .char-reveal.active span {
+                opacity: 1;
+                filter: blur(0);
+            }
+            .typing-cursor {
+                border-right: 2px solid #3b82f6;
+                animation: blinkCaret 0.75s step-end infinite;
+            }
+            .hover-scale {
+                transition: transform 0.5s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+            }
+            .nav-link {
+                position: relative;
+            }
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 0;
+                height: 1px;
+                background-color: #3b82f6;
+                transition: width 0.3s ease;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+            .section-divider {
+                width: 40px;
+                height: 1px;
+                background-color: #3b82f6;
+                margin: 2rem 0;
+            }
+            /* 编辑模式相关样式 */
+            .editable {
+                position: relative;
+                transition: all 0.2s ease;
+            }
+            .editable:hover {
+                outline: 1px dashed rgba(255, 255, 255, 0.3);
+            }
+            .edit-mode .editable {
+                outline: 1px dashed rgba(255, 255, 255, 0.5);
+            }
+            .edit-mode .editable:focus {
+                outline: 1px solid #3b82f6;
+                background-color: rgba(59, 130, 246, 0.05);
+            }
+            .edit-controls {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 100;
+                display: none;
+            }
+            .edit-mode .edit-controls {
+                display: flex;
+            }
+            .edit-mode .editable-list-item {
+                position: relative;
+                padding-left: 20px;
+            }
+            .edit-mode .editable-list-item::before {
+                content: '•';
+                position: absolute;
+                left: 0;
+            }
+            .edit-mode .editable-list-item:focus::before {
+                content: none;
+            }
+            .edit-mode .skill-value {
+                cursor: pointer;
+            }
+            .edit-mode .skill-value:hover {
+                color: #ffffff;
+            }
+            .skill-input {
+                display: none;
+                width: 50px;
+                background: transparent;
+                border: 1px solid #555;
+                color: white;
+                text-align: right;
+                padding: 0 5px;
+            }
+            .edit-mode .skill-input {
+                display: inline-block;
+            }
+            .edit-mode .skill-percentage {
+                display: none;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-black text-white font-sans min-h-screen">
+    <!-- 鼠标跟随容器 -->
+    <div id="mouse-follow-container" class="fixed inset-0 pointer-events-none z-10"></div>
+    
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="#" class="text-xl font-light tracking-wider">林艳锋<span class="text-gray-light"></span></a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link text-sm text-gray-light hover:text-white transition-colors">关于我</a>
+                <a href="#education" class="nav-link text-sm text-gray-light hover:text-white transition-colors">教育经历</a>
+                <a href="#experience" class="nav-link text-sm text-gray-light hover:text-white transition-colors">工作经验</a>
+                <a href="#skills" class="nav-link text-sm text-gray-light hover:text-white transition-colors">专业技能</a>
+                <a href="#contact" class="nav-link text-sm text-gray-light hover:text-white transition-colors">联系方式</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="edit-toggle" class="px-4 py-2 border border-gray-dark hover:border-white text-sm text-gray-light hover:text-white transition-colors rounded">
+                    <i class="fa fa-pencil mr-2"></i>编辑模式
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-gray-light focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-dark py-4 shadow-lg">
+            <div class="container mx-auto px-4 flex flex-col space-y-4">
+                <a href="#about" class="text-sm text-gray-light hover:text-white transition-colors py-2">关于我</a>
+                <a href="#education" class="text-sm text-gray-light hover:text-white transition-colors py-2">教育经历</a>
+                <a href="#experience" class="text-sm text-gray-light hover:text-white transition-colors py-2">工作经验</a>
+                <a href="#skills" class="text-sm text-gray-light hover:text-white transition-colors py-2">专业技能</a>
+                <a href="#contact" class="text-sm text-gray-light hover:text-white transition-colors py-2">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏区域 -->
+    <header class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- 视差背景 -->
+        <div id="parallax-bg" class="fixed inset-0 flex items-center justify-center bg-grid opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-70"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-6">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/d16f351522574b26bf537d8b126615f8.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&amp;rcl=20260312163418C4860C806702303B7C7E&amp;rrcfp=8a172a1a&amp;x-expires=1773909259&amp;x-signature=ttsIOY%2FqEFMUzEl%2BQenajO2zz6Q%3D" alt="林艳锋" class="w-32 h-32 md:w-40 md:h-40 object-cover rounded-full border-4 border-accent mx-auto shadow-lg shadow-accent/20">
+                </div>
+                <div class="inline-block mb-6 px-4 py-2 border border-gray-dark rounded-full text-sm text-gray-light">
+                  面试岗位： 销售工程师
+                </div>
+                <h1 class="text-5xl md:text-7xl font-light mb-6 leading-tight">
+                    我是一名<span id="typing-text" class="font-normal typing-cursor editable text-accent" contenteditable="true" data-field="typing-text">销售工程师</span>
+                </h1>
+                <p class="text-xl text-gray-light mb-12 max-w-2xl mx-auto">
+                    专注于高质量数据分析、销售策略的制定与落地，拥有5年行销工作经验
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#contact" class="px-8 py-3 border border-accent hover:bg-accent hover:text-black transition-colors duration-300">
+                        联系我
+                    </a>
+                    <a href="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/650c0ae56d584911afa17b4679f021ea.jpg~tplv-a9rns2rl98-24:720:720.jpg?lk3s=8e244e95&rcl=20260312201105ED1B50CCB944E0531F68&rrcfp=8a172a1a&x-expires=1773922265&x-signature=CxfjE8JjljKytN2XdK9izseGW%2Fo%3D" download="林艳锋_销售工程师简历.jpg" class="px-8 py-3 border border-gray-dark hover:border-white transition-colors duration-300">
+                        下载简历 <i class="fa fa-download ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 向下滚动指示器 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-light hover:text-white transition-colors">
+                <i class="fa fa-chevron-down text-xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-24 bg-black">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <div data-scroll-reveal="">
+                        <div class="inline-block mb-4 px-3 py-1 border border-gray-dark rounded text-xs text-gray-light">
+                            关于我
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-light mb-6">了解我的故事</h2>
+                        <div class="section-divider"></div>
+                        <p class="text-gray-light mb-6 leading-relaxed char-reveal editable" contenteditable="true" data-field="about-desc-1">
+                            此份报告谨代表个人感悟，是对自己通过硕士阶段的学习转战半导体行业的一些想法。
+在过去的几年间，我在职场中走到管理层的时候选择了学业深造，彼时宏观环境正在发生变化，国内经济在遭遇疫情以及中美关税的
+影响，整体处于一个经济下行的时代，做出这个选择的过程充满质疑：放弃五年的积累，值得吗？说实话，我不知道。但我相信，路
+是人走出来的，人生走的每一步路，都算数。
+                        </p>
+                        <p class="text-gray-light mb-6 leading-relaxed char-reveal editable" contenteditable="true" data-field="about-desc-2">
+                            如今回看，我仍然自豪于自己的选择，因为在香港认识了很多经历比我丰富的人，让我突破了自己原有的人生见解，也打开了自己的
+思维和眼界，现在我才知道，也许最大的风险，是始终不敢突破自我，留在原地。
+目前国内半导体行业呈现"内热外压"态势：内部受益于政策强力支持和国产替代加速，成熟制程领域突破明显；外部面临美国等持续
+升级的技术封锁和供应链管控，在这个变幻莫测的年代，我希望自己能够通过数据分析以及决策，为我们芯片行业迎来新一波的春天
+而贡献。
+                        </p>
+                        <p class="text-gray-light leading-relaxed char-reveal editable" contenteditable="true" data-field="about-desc-3">
+                            <strong class="text-lg font-semibold text-white">借用《易经》的话语时刻提醒自己：初九，潜龙，勿用。好好沉淀，终会九五，飞龙在天，利见大人。</strong><br><br>
+<strong class="text-lg font-semibold text-white">如果能够顺利入职半导体行业，我将用我半生的热情为此奉献，简历书写的东西始终有限，希望能够和面试官进行进一步的沟通，谢谢。</strong>
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-[120px_1fr] gap-y-6 gap-x-8" data-scroll-reveal="" data-delay="200">
+                        <div class="text-gray-light text-sm">姓名</div>
+                        <div class="editable" contenteditable="true" data-field="name">林艳锋</div>
+                        
+                        <div class="text-gray-light text-sm">年龄</div>
+                        <div class="editable" contenteditable="true" data-field="age">27岁</div>
+                        
+                        <div class="text-gray-light text-sm">性别</div>
+                        <div class="editable" contenteditable="true" data-field="gender">男</div>
+                        
+                        <div class="text-gray-light text-sm">籍贯</div>
+                        <div class="editable" contenteditable="true" data-field="hometown">广东</div>
+                        
+                        <div class="text-gray-light text-sm">现居</div>
+                        <div class="editable" contenteditable="true" data-field="location">广州</div>
+                        
+                        <div class="text-gray-light text-sm">邮箱</div>
+                        <div class="editable" contenteditable="true" data-field="email">18316082234@163.com</div>
+                        
+                        <div class="text-gray-light text-sm">电话</div>
+                        <div class="editable" contenteditable="true" data-field="phone">+86 15818646916</div>
+                        
+                        <div class="text-gray-light text-sm">职位</div>
+                        <div class="editable" contenteditable="true" data-field="position">销售工程师</div>
+                        
+                        <div class="text-gray-light text-sm">薪资</div>
+                        <div class="editable" contenteditable="true" data-field="salary">面议</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育经历 -->
+    <section id="education" class="py-24 bg-black">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16" data-scroll-reveal="">
+                    <div class="inline-block mb-4 px-3 py-1 border border-gray-dark rounded text-xs text-gray-light">
+                        教育背景
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-light mb-6">我的教育经历</h2>
+                    <div class="section-divider mx-auto"></div>
+                </div>
+                
+                <div class="space-y-16">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start" data-scroll-reveal="">
+                        <div class="md:col-span-1">
+                            <div class="inline-block px-3 py-1 border border-gray-dark rounded text-xs text-gray-light mb-3 editable" contenteditable="true" data-field="education-date-1">
+                                2025年10月 - 2027年3月
+                            </div>
+                            <h3 class="text-xl font-light mb-2 editable" contenteditable="true" data-field="education-school-1">香港理工大学</h3>
+                            <p class="text-gray-light editable" contenteditable="true" data-field="education-major-1">商务分析 | 硕士</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <div class="glass-effect p-6 rounded-lg hover-scale">
+                                <p class="text-gray-light mb-4 editable" contenteditable="true" data-field="education-desc-1">
+                                    主修课程：商业分析A-、商业智能决策、信息管理系统、领导力、创新与创业管理、组织与管理A-、研究方法B-
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-light editable" contenteditable="true" data-field="education-gpa-1">QS世界排名54</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start" data-scroll-reveal="" data-delay="200">
+                        <div class="md:col-span-1">
+                            <div class="inline-block px-3 py-1 border border-gray-dark rounded text-xs text-gray-light mb-3 editable" contenteditable="true" data-field="education-date-2">
+                                2016年9月 - 2020年6月
+                            </div>
+                            <h3 class="text-2xl font-light mb-2 editable" contenteditable="true" data-field="education-school-2">岭南师范学院</h3>
+                            <p class="text-gray-light editable" contenteditable="true" data-field="education-major-2">工商管理 | 本科</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <div class="glass-effect p-6 rounded-lg hover-scale">
+                                <p class="text-gray-light mb-4 editable" contenteditable="true" data-field="education-desc-2">
+                                    荣誉/奖项：广东省"挑战杯-创青春"大学生创业大赛铜奖、湛江市创新创业大赛二等奖、岭南师范学院三下乡先进个人、第六届"全国高校廉政文化作品征集活动"校内评比优秀奖
+                                </p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-light editable" contenteditable="true" data-field="education-gpa-2">GPA：3.15/5.0</span>
+                                    <span class="text-sm text-gray-light editable" contenteditable="true" data-field="education-award-2">均分83.63</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经验 -->
+    <section id="experience" class="py-24 bg-black">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16" data-scroll-reveal="">
+                    <div class="inline-block mb-4 px-3 py-1 border border-gray-dark rounded text-xs text-gray-light">
+                        职业发展
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-light mb-6">我的工作经验</h2>
+                    <div class="section-divider mx-auto"></div>
+                </div>
+                
+                <div class="space-y-16">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start" data-scroll-reveal="">
+                        <div class="md:col-span-1">
+                            <div class="inline-block px-3 py-1 border border-gray-dark rounded text-xs text-gray-light mb-3 editable" contenteditable="true" data-field="experience-date-1">
+                                2020年8月 - 2025年9月
+                            </div>
+                            <h3 class="text-2xl font-light mb-2 editable" contenteditable="true" data-field="experience-company-1">伊利集团</h3>
+                            <p class="text-gray-light editable" contenteditable="true" data-field="experience-position-1">酸奶事业部 | 行销主管</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <div class="glass-effect p-6 rounded-lg hover-scale">
+                                <div class="space-y-6 text-gray-light">
+                                    <div>
+                                        <h4 class="text-white font-medium mb-3">工作职责：</h4>
+                                        <p class="mb-2">• 负责深圳区域销售策略的制定与落地，通过数据分析驱动产品收入与利润增长</p>
+                                        <p>• 管理150+人的销售团队及市场费用，制定KPI考核体系</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-white font-medium mb-3">业绩成果：</h4>
+                                        <p class="mb-2">• 2023年：折前收入2.06亿，达成113%，同比增长15%，利润达成148.62%</p>
+                                        <p class="mb-2">• 2024年：折前收入2.3亿，达成105%，同比增长12%，利润达成584.37%</p>
+                                        <p>• 2025年1-7月：折前收入达成102%，同比增长10%</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-white font-medium mb-3">产品推广：</h4>
+                                        <p>• 成功主导新品上市推广，2024年新品创造增量3000万，占区域销售业绩13%</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-white font-medium mb-3">人员管理：</h4>
+                                        <p>• 通过优化人员管理与激励机制，带领148名终端人员，实现人均产出从2022年的3.38万提升至2024年的4.5万，两年累计提升33%</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-white font-medium mb-3">亮点项目：</h4>
+                                        <p class="mb-2">• 2023年：深圳市区打造"三国鼎立"局面，促进分销市场良性发展，传统渠道城市片区整体达成130%+</p>
+                                        <p>• 2024年：开展新型渠道推广模式，覆盖20+社区，地推月均销量7万元，线上月均1万元，突破原有渠道产品的曝光以及增量</p>
+                                    </div>
+                                    
+                                    <!-- STAR案例模板 -->
+                                    <div class="mt-8 pt-6 border-t border-gray-dark">
+                                        <h4 class="text-white font-medium mb-4">STAR案例分析："海丰围城"项目</h4>
+                                        <div class="space-y-6">
+                                            <div>
+                                                <div class="flex items-start mb-2">
+                                                    <span class="inline-block px-2 py-1 bg-gray-dark rounded text-xs text-white mr-3">Situation</span>
+                                                    <div class="flex-1">
+                                                        <p>海丰GDP总量1288亿元，低温奶市场容量约2685万。2020-2021年伊利与蒙牛份额不分上下，市场存在三大痛点：<br>
+                                                        • 基础渠道单一<br>
+                                                        • 高毛利产品销售占比较低<br>
+                                                        • 人员费用居高不下</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div>
+                                                <div class="flex items-start mb-2">
+                                                    <span class="inline-block px-2 py-1 bg-gray-dark rounded text-xs text-white mr-3">Task</span>
+                                                    <div class="flex-1">
+                                                        <p>为全面超越竞品实现反超，同时推进渠道转型、优化产品结构、提升人效，特以海丰为基点发起"海丰围城"项目</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div>
+                                                <div class="flex items-start mb-2">
+                                                    <span class="inline-block px-2 py-1 bg-gray-dark rounded text-xs text-white mr-3">Action</span>
+                                                    <div class="flex-1">
+                                                        <p class="mb-3">第一阶段：数据分析与策略制定</p>
+                                                        <p class="mb-4">• 运用商业分析技能，深度挖掘销售数据<br>
+                                                        • 精准识别高潜力产品和市场机会<br>
+                                                        • 制定差异化竞争策略</p>
+                                                        
+                                                        <p class="mb-3">第二阶段：产品结构优化</p>
+                                                        <p class="mb-4">• 制定并推动高端产品落地策略<br>
+                                                        • 提升高利润产品组合的销售占比<br>
+                                                        • 优化产品定价和促销策略</p>
+                                                        
+                                                        <p class="mb-3">第三阶段：渠道转型与数字化营销</p>
+                                                        <p>• 优化现有渠道以及在库数据<br>
+                                                        • 打造场景化营销模式<br>
+                                                        • 推进数字营销转型</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div>
+                                                <div class="flex items-start mb-2">
+                                                    <span class="inline-block px-2 py-1 bg-gray-dark rounded text-xs text-white mr-3">Result</span>
+                                                    <div class="flex-1">
+                                                        <p class="mb-3">市场份额突破：</p>
+                                                        <p class="mb-4">• 2022年反超竞品150万元<br>
+                                                        • 2023年一季度竞品崩盘，达成率138%</p>
+                                                        
+                                                        <p class="mb-3">产品结构优化：</p>
+                                                        <p class="mb-4">• 五朵金花产品占比提升7.29%<br>
+                                                        • 家庭装产品占比提升5.06%</p>
+                                                        
+                                                        <p>该项目成为区域标杆案例，成功实现了从并跑到领跑的转变</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业技能 -->
+    <section id="skills" class="py-24 bg-black">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16" data-scroll-reveal="">
+                    <div class="inline-block mb-4 px-3 py-1 border border-gray-dark rounded text-xs text-gray-light">
+                        专业能力
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-light mb-6">我的技能</h2>
+                    <div class="section-divider mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <!-- 专业技能 -->
+                    <div data-scroll-reveal="">
+                        <h3 class="text-xl font-light mb-8 flex items-center">
+                            <span class="inline-block w-8 h-px bg-white mr-4"></span>
+                            专业技能
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-1">数据分析</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="75" class="skill-input editable" data-field="skill-value-1" data-skill-id="1">
+                                        <span class="skill-percentage text-gray-light">75%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="75%" data-skill-id="1"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-2">销售策略</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="85" class="skill-input editable" data-field="skill-value-2" data-skill-id="2">
+                                        <span class="skill-percentage text-gray-light">85%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="85%" data-skill-id="2"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-3">团队管理</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="70" class="skill-input editable" data-field="skill-value-3" data-skill-id="3">
+                                        <span class="skill-percentage text-gray-light">70%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="70%" data-skill-id="3"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-4">市场分析</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="80" class="skill-input editable" data-field="skill-value-4" data-skill-id="4">
+                                        <span class="skill-percentage text-gray-light">80%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="80%" data-skill-id="4"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 工具技能 -->
+                    <div data-scroll-reveal="" data-delay="200">
+                        <h3 class="text-xl font-light mb-8 flex items-center">
+                            <span class="inline-block w-8 h-px bg-white mr-4"></span>
+                            工具技能
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-5">Python数据分析</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="60" class="skill-input editable" data-field="skill-value-5" data-skill-id="5">
+                                        <span class="skill-percentage text-gray-light">60%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="60%" data-skill-id="5"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-6">SPSS</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="65" class="skill-input editable" data-field="skill-value-6" data-skill-id="6">
+                                        <span class="skill-percentage text-gray-light">65%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="65%" data-skill-id="6"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-7">Excel高级应用</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="80" class="skill-input editable" data-field="skill-value-7" data-skill-id="7">
+                                        <span class="skill-percentage text-gray-light">80%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="80%" data-skill-id="7"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-8">Power BI</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="45" class="skill-input editable" data-field="skill-value-8" data-skill-id="8">
+                                        <span class="skill-percentage text-gray-light">45%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="45%" data-skill-id="8"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 语言技能 -->
+                    <div data-scroll-reveal="" data-delay="300">
+                        <h3 class="text-xl font-light mb-8 flex items-center">
+                            <span class="inline-block w-8 h-px bg-white mr-4"></span>
+                            语言技能
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-9">普通话</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="100" class="skill-input editable" data-field="skill-value-9" data-skill-id="9">
+                                        <span class="skill-percentage text-gray-light">100%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="100%" data-skill-id="9"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-10">英语</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="60" class="skill-input editable" data-field="skill-value-10" data-skill-id="10">
+                                        <span class="skill-percentage text-gray-light">60%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="60%" data-skill-id="10"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-11">粤语</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="100" class="skill-input editable" data-field="skill-value-11" data-skill-id="11">
+                                        <span class="skill-percentage text-gray-light">100%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="100%" data-skill-id="11"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 其他技能 -->
+                    <div data-scroll-reveal="" data-delay="400">
+                        <h3 class="text-xl font-light mb-8 flex items-center">
+                            <span class="inline-block w-8 h-px bg-white mr-4"></span>
+                            其他技能
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-12">项目管理</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="70" class="skill-input editable" data-field="skill-value-12" data-skill-id="12">
+                                        <span class="skill-percentage text-gray-light">70%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="70%" data-skill-id="12"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-13">客户关系管理</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="75" class="skill-input editable" data-field="skill-value-13" data-skill-id="13">
+                                        <span class="skill-percentage text-gray-light">75%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="75%" data-skill-id="13"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-light editable" contenteditable="true" data-field="skill-name-14">商务谈判</span>
+                                    <div class="flex items-center">
+                                        <input type="number" min="0" max="100" value="80" class="skill-input editable" data-field="skill-value-14" data-skill-id="14">
+                                        <span class="skill-percentage text-gray-light">80%</span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gray-dark rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent rounded-full skill-progress" style="width: 0%;" data-width="80%" data-skill-id="14"></div>
+                                </div>
+                            </div>
+                            
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-24 bg-dark">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16" data-scroll-reveal="">
+                    <div class="inline-block mb-4 px-3 py-1 border border-gray-dark rounded text-xs text-gray-light">
+                        联系我
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-light mb-6">与我取得联系</h2>
+                    <div class="section-divider mx-auto"></div>
+                    <p class="text-gray-light max-w-2xl mx-auto">
+                        如果您对我的专业技能和经验感兴趣，或者有任何问题，请随时与我联系。
+                        我将尽快回复您的消息。
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <div data-scroll-reveal="">
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full border border-gray-dark flex items-center justify-center mr-6 flex-shrink-0">
+                                    <i class="fa fa-envelope text-gray-light"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg mb-1">邮箱</h4>
+                                    <p class="text-gray-light">18316082234@163.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full border border-gray-dark flex items-center justify-center mr-6 flex-shrink-0">
+                                    <i class="fa fa-phone text-gray-light"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg mb-1">电话</h4>
+                                    <p class="text-gray-light">+86 15818646916</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full border border-gray-dark flex items-center justify-center mr-6 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-gray-light"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg mb-1">地址</h4>
+                                    <p class="text-gray-light">广东省广州市</p>
+                                </div>
+                            </div>
+                            
+
+                        </div>
+                        
+
+                    </div>
+                    
+                    <div data-scroll-reveal="" data-delay="200">
+                        <div class="glass-effect p-8 rounded-lg">
+                            <h3 class="text-xl font-light mb-6">发送消息</h3>
+                            <form id="contact-form" class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-gray-light text-sm mb-2">姓名</label>
+                                    <input type="text" id="name" name="name" class="w-full bg-transparent border border-gray-dark rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="请输入您的姓名">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-gray-light text-sm mb-2">邮箱</label>
+                                    <input type="email" id="email" name="email" class="w-full bg-transparent border border-gray-dark rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="请输入您的邮箱">
+                                </div>
+                                
+                                <div>
+                                    <label for="subject" class="block text-gray-light text-sm mb-2">主题</label>
+                                    <input type="text" id="subject" name="subject" class="w-full bg-transparent border border-gray-dark rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="请输入消息主题">
+                                </div>
+                                
+                                <div>
+                                    <label for="message" class="block text-gray-light text-sm mb-2">消息</label>
+                                    <textarea id="message" name="message" rows="6" class="w-full bg-transparent border border-gray-dark rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors" placeholder="请输入您的消息"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="w-full py-3 border border-white hover:bg-white hover:text-black transition-colors duration-300">
+                                    发送消息 <i class="fa fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 bg-black border-t border-gray-dark">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <a href="#" class="text-xl font-light tracking-wider">林艳锋<span class="text-gray-light">.简历</span></a>
+                        <p class="text-gray-light text-sm mt-2">销售工程师</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                        <a href="#about" class="text-sm text-gray-light hover:text-white transition-colors">关于我</a>
+                        <a href="#education" class="text-sm text-gray-light hover:text-white transition-colors">教育经历</a>
+                        <a href="#experience" class="text-sm text-gray-light hover:text-white transition-colors">工作经验</a>
+                        <a href="#skills" class="text-sm text-gray-light hover:text-white transition-colors">专业技能</a>
+                        <a href="#contact" class="text-sm text-gray-light hover:text-white transition-colors">联系方式</a>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-dark mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-light text-sm mb-4 md:mb-0">© 2025 林艳锋. 保留所有权利.</p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-light hover:text-white transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full border border-gray-dark flex items-center justify-center text-gray-light hover:border-white hover:text-white transition-all opacity-0 invisible z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('bg-black', 'bg-opacity-90', 'backdrop-blur-md', 'shadow-lg');
+                    backToTop.classList.remove('opacity-0', 'invisible');
+                    backToTop.classList.add('opacity-100', 'visible');
+                } else {
+                    navbar.classList.remove('bg-black', 'bg-opacity-90', 'backdrop-blur-md', 'shadow-lg');
+                    backToTop.classList.add('opacity-0', 'invisible');
+                    backToTop.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            // 移动端菜单
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 如果是移动端，点击后关闭菜单
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+            
+            // 返回顶部按钮
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 打字效果
+            const typingEffect = (element, words, typingSpeed = 100, pauseTime = 1000) => {
+                let wordIndex = 0;
+                let charIndex = 0;
+                let isDeleting = false;
+                let currentWord = '';
+                
+                function type() {
+                    currentWord = words[wordIndex];
+                    
+                    if (isDeleting) {
+                        // 删除字符
+                        element.textContent = currentWord.substring(0, charIndex - 1);
+                        charIndex--;
+                    } else {
+                        // 添加字符
+                        element.textContent = currentWord.substring(0, charIndex + 1);
+                        charIndex++;
+                    }
+                    
+                    // 处理删除/添加状态转换
+                    if (!isDeleting && charIndex === currentWord.length) {
+                        isDeleting = true;
+                        setTimeout(type, pauseTime); // 完成单词后暂停
+                    } else if (isDeleting && charIndex === 0) {
+                        isDeleting = false;
+                        wordIndex = (wordIndex + 1) % words.length; // 循环切换单词
+                        setTimeout(type, 200); // 短暂暂停后开始新单词
+                    } else {
+                        // 继续当前操作
+                        setTimeout(type, isDeleting ? typingSpeed/2 : typingSpeed);
+                    }
+                }
+                
+                type(); // 启动动画
+            };
+            
+            // 初始化打字效果
+            typingEffect(
+                document.getElementById('typing-text'),
+                ['创新思考者', '问题解决者', '数据分析者', '策略制定者'],
+                80, 
+                1500
+            );
+            
+            // 鼠标跟随效果
+            const mouseFollowEffect = () => {
+                const container = document.getElementById('mouse-follow-container');
+                let lastX = 0, lastY = 0;
+                const minDistance = 100; // 最小触发距离
+                const particles = [];
+                
+                document.addEventListener('mousemove', (e) => {
+                    const currentX = e.clientX;
+                    const currentY = e.clientY;
+                    
+                    // 计算与上次位置的距离
+                    const distance = Math.sqrt(
+                        Math.pow(currentX - lastX, 2) + Math.pow(currentY - lastY, 2)
+                    );
+                    
+                    // 如果移动距离足够大，创建新元素
+                    if (distance > minDistance) {
+                        createFollowElement(currentX, currentY);
+                        lastX = currentX;
+                        lastY = currentY;
+                    }
+                });
+                
+                function createFollowElement(x, y) {
+                    const particle = document.createElement('div');
+                    const size = Math.random() * 4 + 2; // 2px - 6px
+                    
+                    particle.className = 'absolute rounded-full bg-white opacity-0 transition-all duration-500';
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.top = `${y}px`;
+                    particle.style.left = `${x}px`;
+                    particle.style.transform = 'translate(-50%, -50%)';
+                    
+                    container.appendChild(particle);
+                    particles.push(particle);
+                    
+                    // 强制重排后添加动画类
+                    setTimeout(() => {
+                        particle.classList.add('opacity-70');
+                        
+                        // 0.5秒后开始淡出
+                        setTimeout(() => {
+                            particle.classList.remove('opacity-70');
+                            particle.classList.add('opacity-0');
+                            
+                            // 动画完成后移除元素
+                            setTimeout(() => {
+                                if (container.contains(particle)) {
+                                    container.removeChild(particle);
+                                    const index = particles.indexOf(particle);
+                                    if (index > -1) {
+                                        particles.splice(index, 1);
+                                    }
+                                }
+                            }, 500);
+                        }, 500);
+                    }, 10);
+                }
+            };
+            
+            // 初始化鼠标跟随效果
+            mouseFollowEffect();
+            
+            // 视差滚动效果
+            const parallaxEffect = () => {
+                const background = document.getElementById('parallax-bg');
+                const maxBlur = 5;
+                const minScale = 0.95;
+                
+                window.addEventListener('scroll', () => {
+                    // 计算滚动百分比 (0-1)
+                    const scrollY = window.scrollY;
+                    const scrollPercent = Math.min(scrollY / window.innerHeight, 1);
+                    
+                    // 应用模糊和缩放效果
+                    const currentBlur = scrollPercent * maxBlur;
+                    const currentScale = 1 - (scrollPercent * (1 - minScale));
+                    
+                    background.style.filter = `blur(${currentBlur}px)`;
+                    background.style.transform = `scale(${currentScale})`;
+                });
+            };
+            
+            // 初始化视差滚动效果
+            parallaxEffect();
+            
+            // 滚动渐入效果
+            const setupScrollReveal = () => {
+                const revealElements = document.querySelectorAll('[data-scroll-reveal]');
+                
+                const revealOnScroll = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const element = entry.target;
+                            const delay = element.getAttribute('data-delay') || 0;
+                            
+                            setTimeout(() => {
+                                element.classList.add('animate-fade-in');
+                                
+                                // 对于字符渐入效果的处理
+                                const charElements = element.querySelectorAll('.char-reveal');
+                                charElements.forEach(charEl => {
+                                    charEl.classList.add('active');
+                                    
+                                    // 将文本拆分为单个字符并逐个显示
+                                    const text = charEl.textContent;
+                                    charEl.textContent = '';
+                                    
+                                    for (let i = 0; i < text.length; i++) {
+                                        const span = document.createElement('span');
+                                        span.textContent = text[i];
+                                        span.style.transitionDelay = `${i * 30}ms`;
+                                        charEl.appendChild(span);
+                                    }
+                                });
+                                
+                                // 对于技能条的处理
+                                const skillBars = element.querySelectorAll('.h-full.bg-white');
+                                skillBars.forEach(bar => {
+                                    const width = bar.getAttribute('data-width');
+                                    bar.style.width = width;
+                                });
+                            }, delay);
+                            
+                            // 只触发一次
+                            revealOnScroll.unobserve(element);
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -100px 0px'
+                });
+                
+                revealElements.forEach(element => {
+                    revealOnScroll.observe(element);
+                    element.style.opacity = '0';
+                });
+            };
+            
+            // 初始化滚动渐入效果
+            setupScrollReveal();
+            
+            // 联系表单提交
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !subject || !message) {
+                    alert('请填写所有必填字段');
+                    return;
+                }
+                
+                // 模拟表单提交
+                alert('消息已发送！我会尽快回复您。');
+                contactForm.reset();
+            });
+        });
+    </script>
+
+</body></html>
